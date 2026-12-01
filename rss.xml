@@ -5,9 +5,25 @@
     <link>https://juanesq.com/</link>
     <description>Plain-English guides to Korean law for foreign residents — immigration and visas, criminal defense, employment, real estate, family law, and tax.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 30 Nov 2026 22:12:35 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 22:10:07 GMT</lastBuildDate>
     <generator>juanesq</generator>
     <atom:link href="https://juanesq.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Public Defender in Korea (국선변호인): Who Gets a Free Lawyer</title>
+      <link>https://juanesq.com/guide/public-defender-korea-foreigners.html</link>
+      <guid isPermaLink="true">https://juanesq.com/guide/public-defender-korea-foreigners.html</guid>
+      <category>Criminal Defense</category>
+      <description>A Korean court must give you a free defence lawyer if you are detained, under 19, 70 or older, or face a serious charge. If you cannot pay, you can ask.</description>
+      <pubDate>Tue, 01 Dec 2026 22:10:07 GMT</pubDate>
+    </item>
+    <item>
+      <title>Subletting Your Apartment in Korea (전대): Landlord Consent</title>
+      <link>https://juanesq.com/guide/subletting-apartment-korea-foreigners.html</link>
+      <guid isPermaLink="true">https://juanesq.com/guide/subletting-apartment-korea-foreigners.html</guid>
+      <category>Real Estate &amp; Leasing</category>
+      <description>In Korea you cannot sublet a rented home without the landlord’s consent; if you do, the landlord can end the lease. Roommates, Airbnb, subtenant deposits.</description>
+      <pubDate>Tue, 01 Dec 2026 22:10:07 GMT</pubDate>
+    </item>
     <item>
       <title>Landlord Sold the House in Korea? Your Lease and Deposit</title>
       <link>https://juanesq.com/guide/landlord-sold-house-korea-foreigners.html</link>
@@ -471,22 +487,6 @@
       <category>Immigration &amp; Visas</category>
       <description>A drug screen sits inside the routine E-2 medical check (채용신체검사). A Korean attorney explains what is tested, the timing and what a positive result means.</description>
       <pubDate>Sat, 12 Sep 2026 12:30:57 GMT</pubDate>
-    </item>
-    <item>
-      <title>KIIP in Korea: What It Is Worth and Who Should Bother</title>
-      <link>https://juanesq.com/guide/kiip-social-integration-program-korea-foreigners.html</link>
-      <guid isPermaLink="true">https://juanesq.com/guide/kiip-social-integration-program-korea-foreigners.html</guid>
-      <category>Immigration &amp; Visas</category>
-      <description>KIIP (사회통합프로그램) shortens several immigration paths in Korea. A Korean attorney explains the levels, what completion replaces and who should actually bother.</description>
-      <pubDate>Sat, 12 Sep 2026 12:30:57 GMT</pubDate>
-    </item>
-    <item>
-      <title>Can Foreign Workers Join a Union in Korea?</title>
-      <link>https://juanesq.com/guide/labor-union-korea-foreigners.html</link>
-      <guid isPermaLink="true">https://juanesq.com/guide/labor-union-korea-foreigners.html</guid>
-      <category>Labor &amp; Employment</category>
-      <description>Union rights in Korea attach to workers, not to visa status. A Korean attorney explains who may join, unfair labour practice and protection from retaliation.</description>
-      <pubDate>Tue, 08 Sep 2026 09:12:58 GMT</pubDate>
     </item>
   </channel>
 </rss>
