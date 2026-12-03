@@ -70,3 +70,16 @@
 .who + .areas{margin-top:64px}
 @media (max-width:860px){.who + .areas{margin-top:44px}}
 .hero--quiet .h1 .nw{white-space:nowrap}
+/* r3(12/03): 첫 화면 예약 버튼 옆 작은 사진 */
+.hero--quiet .byline{display:flex;align-items:center;gap:14px}
+.hero--quiet .byline img{width:64px;height:80px;object-fit:cover;border-radius:2px}
+@media (min-width:861px){.hero--quiet .hero-row{grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:32px}}
+@media (max-width:860px){
+  .hero--quiet{min-height:0}
+  .hero--quiet .lm,.hero--quiet .lm-frame{min-height:0;max-height:30svh}
+  .hero--quiet .hero-band .hero-actions{margin-top:14px;padding-top:14px}
+  .hero--quiet .byline{grid-row:4;margin:12px 0 0;gap:12px}
+  .hero--quiet .byline img{width:44px;height:55px}
+  .hero--quiet .byline b{font-size:16px}
+  body[data-page="home"] .hero--quiet .hero-lede{font-size:15px;line-height:1.45;margin-top:12px}
+}
