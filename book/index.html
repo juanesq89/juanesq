@@ -103,6 +103,7 @@
   .bk-bt{grid-template-columns:1fr}
   .bk-prep{padding:32px 0 72px}
 }
+.jf-miss{outline:2px solid #e0674b;outline-offset:3px;border-radius:10px}
 </style>
 </head>
 <body>
@@ -187,7 +188,6 @@
           <div class="jf-field"><label class="jf-label" for="bk-name">Name</label><input class="jf-input" type="text" id="bk-name" name="name" autocomplete="name" placeholder="Your name" required></div>
           <div class="jf-field"><label class="jf-label" for="bk-email">E-mail</label><input class="jf-input" type="email" id="bk-email" name="email" autocomplete="email" placeholder="you@example.com" required></div>
           <div class="jf-field"><label class="jf-label" for="bk-phone">Phone or WhatsApp (optional)</label><input class="jf-input" type="tel" id="bk-phone" name="phone" autocomplete="tel" placeholder="+82 10 0000 0000"></div>
-          <div class="jf-field"><label class="jf-label" for="bk-where">Country and time zone</label><input class="jf-input" type="text" id="bk-where" name="where" placeholder="e.g. Mexico City (GMT-6)" required></div>
           <div class="jf-field"><label class="jf-label" for="bk-lang">Language</label><select class="jf-select" id="bk-lang" name="language" required>
             <option>English</option>
             <option>Español</option>
@@ -365,23 +365,30 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault(); out.className = 'jf-msg';
     var type = cur();
-    var need = ['bk-name', 'bk-email', 'bk-where', 'bk-matter', 'bk-sum'].concat(['bk-times']);
-    if (need.some(function (id) { return !(document.getElementById(id).value || '').trim(); })) return show('err', M.fill);
+    var LBL = {"bk-name": "Name", "bk-email": "E-mail (a valid address)", "bk-matter": "Type of matter", "bk-times": "Date and time (pick one in the calendar)", "bk-sum": "What happened (a few sentences)"};
+    document.querySelectorAll('.jf-miss').forEach(function (x) { x.classList.remove('jf-miss'); });
+    var miss = ['bk-name', 'bk-email', 'bk-matter', 'bk-times', 'bk-sum'].filter(function (id) { var v = (document.getElementById(id).value || '').trim(); return id === 'bk-email' ? !/^\S+@\S+\.\S+$/.test(v) : !v; });
+    if (miss.length) {
+      miss.forEach(function (id) { var el = id === 'bk-times' ? document.getElementById('bk-slot') : document.getElementById(id); if (el) el.classList.add('jf-miss'); });
+      var f0 = miss[0] === 'bk-times' ? document.getElementById('bk-slot') : document.getElementById(miss[0]); if (f0) f0.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return show('err', "Still missing: " + miss.map(function (id) { return LBL[id]; }).join(' · '));
+    }
     if (!document.getElementById('bk-fee').checked || !document.getElementById('bk-agree').checked) return show('err', M.agree);
     var d = new FormData(form), tm = d.get('times');
+    var WHERE = (function () { try { var z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; var o = -new Date().getTimezoneOffset(); return (z || 'unknown') + ' (UTC' + (o >= 0 ? '+' : '-') + Math.floor(Math.abs(o) / 60) + (Math.abs(o) % 60 ? ':' + String(Math.abs(o) % 60).padStart(2, '0') : '') + ')'; } catch (e) { return 'unknown'; } })();
     var area = SRC.area || IDX_AREA[mt.selectedIndex] || '';
     var payload = {
       access_key: KEY,
       subject: 'juanesq.com BOOKING — ' + LABEL[type],
       from_name: 'juanesq.com booking',
       consultation: LABEL[type], name: d.get('name'), email: d.get('email'), replyto: d.get('email'), phone: d.get('phone') || '-',
-      country_timezone: d.get('where'), language: d.get('language'), matter: d.get('matter'),
+      country_timezone: WHERE, language: d.get('language'), matter: d.get('matter'),
       preferred_times: tm, summary: d.get('summary'), page_language: LANG, source_path: SRC.path || '-', area: area || '-',
       botcheck: d.get('botcheck') ? true : false,
       fee_acknowledged: 'yes', consent: 'Agreed to Privacy Policy (rev. 2026-09-13), incl. transfer to Web3Forms (US)', consent_at: new Date().toISOString()
     };
     var LG = { 'English': 'en', 'Español': 'es', 'Português': 'pt' }[d.get('language')] || LANG;
-    var api = { source: 'form', plan: type, lang: LG, name: d.get('name'), email: d.get('email'), phone: d.get('phone') || '', where: d.get('where'), language: d.get('language'),
+    var api = { source: 'form', plan: type, lang: LG, name: d.get('name'), email: d.get('email'), phone: d.get('phone') || '', where: WHERE, language: d.get('language'),
       matter: d.get('matter'), times: tm, summary: d.get('summary'), hp: d.get('botcheck') ? '1' : '',
       source_path: SRC.path || '', area: area };
     btn.disabled = true; var label = btn.textContent; btn.textContent = M.sending;
