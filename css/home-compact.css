@@ -75,7 +75,7 @@
 .hero--quiet .byline img{width:64px;height:80px;object-fit:cover;border-radius:2px}
 @media (min-width:861px){.hero--quiet .hero-row{grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:32px}}
 @media (max-width:860px){
-  .hero--quiet{min-height:0}
+  body[data-page="home"] .hero.hero--quiet{min-height:0}
   .hero--quiet .lm,.hero--quiet .lm-frame{min-height:0;max-height:30svh}
   .hero--quiet .hero-band .hero-actions{margin-top:14px;padding-top:14px}
   .hero--quiet .byline{grid-row:4;margin:12px 0 0;gap:12px}
@@ -83,3 +83,7 @@
   .hero--quiet .byline b{font-size:16px}
   body[data-page="home"] .hero--quiet .hero-lede{font-size:15px;line-height:1.45;margin-top:12px}
 }
+/* r4(12/03): 하단 목록·이름 삭제 → 면책·책임변호사 줄만. 휴대폰 첫 화면 네 칸은 설명 바로 아래 */
+.foot{padding-top:44px}
+.foot .foot-bottom{padding-top:0}
+@media (max-width:860px){body[data-page="home"] .hero--quiet .doors{margin-top:28px}}
