@@ -49,6 +49,7 @@
 .hero--quiet{--facts-h:0px}
 .hero--quiet .facts{display:none}
 .hero--quiet .h1 .ln{white-space:nowrap;font-size:clamp(40px,min(15vw,9.6vw + 20px),140px)}
+.hero--quiet .h1--long .ln{white-space:normal;font-size:clamp(42px,min(11.5vw,8.4vw + 14px),128px)}
 .who-cv{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;margin:28px 0 40px}
 .who-cv .cvh{font-size:12px;font-weight:600;font-stretch:88%;letter-spacing:.14em;text-transform:uppercase;color:var(--ivory-3);margin:0 0 10px}
 .who-cv .cv-list{margin-top:0}
@@ -68,3 +69,4 @@
 .am-intl{color:#1a1206;background:var(--gold);border-color:var(--gold)}
 .who + .areas{margin-top:64px}
 @media (max-width:860px){.who + .areas{margin-top:44px}}
+.hero--quiet .h1 .nw{white-space:nowrap}
