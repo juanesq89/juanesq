@@ -9,10 +9,10 @@
                         'https://calendar.google.com/calendar/appointments/schedules/AcZssZ...'
    paypalMe       : paypal.me 아이디 (예: 'juanesq' → paypal.me/juanesq). 채우면 캘린더 결제 칸과 신청 완료 화면에
                     'PayPal로 US$○○ 결제' 버튼이 생긴다. 페이팔은 원화(KRW)를 받지 않아 달러로 청구한다.
-   priceUSD       : 페이팔 청구액(달러). ₩120,000 / ₩250,000에 맞춘 값(약 1,350원/달러, 5달러 단위).
+   priceUSD       : 페이팔 청구액(달러). ₩55,000 / ₩150,000에 맞춘 값(약 1,350원/달러, 5달러 단위).
    계좌 안내 문구는 /book/ 신청 완료 화면과 jq-book 메일에 같은 내용으로 들어 있다. */
 window.JQ_BOOKING = {
   googleSchedule: '',
   paypalMe: '',
-  priceUSD: { phone: 90, inperson: 185 }
+  priceUSD: { phone: 40, inperson: 110 }
 };
