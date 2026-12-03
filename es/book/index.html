@@ -205,7 +205,7 @@
             <option>Otro</option>
           </select></div>
         </div>
-        <div class="jf-field" id="bk-times-f"><label class="jf-label" for="bk-times">Horarios preferidos</label><textarea class="jf-textarea" id="bk-times" name="times" style="min-height:80px" placeholder="Dos o tres opciones, p. ej. mar 28 oct 19:00 hora de Seúl · jue 30 oct 9:00 hora de Seúl" required></textarea></div>
+        <div class="jf-field" id="bk-times-f"><span class="jf-label">Fecha y hora</span><div id="bk-slot"></div><input type="hidden" id="bk-times" name="times"></div>
         <div class="jf-field"><label class="jf-label" for="bk-sum">¿De qué se trata?</label><textarea class="jf-textarea" id="bk-sum" name="summary" placeholder="Bastan dos o tres líneas. No incluyas datos sensibles: los vemos en la consulta." required></textarea></div>
         <label class="jf-hp" aria-hidden="true">Leave this empty<input type="checkbox" name="botcheck" tabindex="-1"></label>
         <label class="jf-consent" for="bk-fee"><input type="checkbox" id="bk-fee" required><span>Entiendo que la consulta es de pago y que solo se confirma cuando se recibe el pago.</span></label>
@@ -239,6 +239,7 @@
 </footer>
 
 <script src="/js/ui.js?v=9" defer></script>
+<script src="/js/slotpicker.js?v=1"></script>
 <script src="/js/booking-config.js?v=3"></script>
 <script>
 /* 유료 상담 예약 — 카드(전화·화상 30 / 방문 60)를 누르면 바로 아래 신청서가 열린다.
@@ -248,7 +249,7 @@
    Web3Forms로 변호사에게만 보낸다. 신청 완료 화면에는 결제 안내(Wise 등)를 보여 주고, 계좌 정보는 서버 응답(pay)에 있을 때만 표시한다(페이지 소스에 계좌 넣지 않음).
    보내는 값: plan, source_path(어느 글에서 왔는지), area(글의 분야) 포함. GA4: book_form_start, book_submit. */
 (function () {
-  var T = {"lang": "es", "cards": {"phone_video_30": {"k": "30 minutos", "t": "Teléfono o video", "krw": "₩55.000"}, "in_person_60": {"k": "60 minutos", "t": "Presencial", "krw": "₩150.000"}}, "usd": {"phone_video_30": 40, "in_person_60": 110}, "steps": {"default": [["Envía esta solicitud", "Indica dos o tres horarios que te vengan bien."], ["Datos de pago", "Aparecen en cuanto envías, y también por correo. Te confirmo la hora en un día hábil."], ["Confirmada al pagar", "Paga después de que te confirme la hora. La reserva se confirma cuando llega el pago."]]}, "done": "Solicitud enviada.", "payTitle": "Cómo pagar", "fee": "Honorarios: {krw} ({usd}), IVA incluido. Si me encargas el asunto, este importe se descuenta de los honorarios iniciales.", "krw": {"phone_video_30": "55.000 KRW", "in_person_60": "150.000 KRW"}, "when": {"form": "Te responderé en un día hábil para confirmar uno de los horarios que propusiste. La reserva se confirma cuando llega el pago; paga después de que te confirme la hora."}, "m": ["Desde fuera de Corea (recomendado): Wise (wise.com), enviando KRW a una cuenta bancaria coreana. La comisión es baja y suele llegar el mismo día.", "Desde una cuenta en Corea: transferencia bancaria normal.", "Transferencia internacional (SWIFT), si nada de lo anterior te sirve. Los gastos de bancos intermediarios corren por cuenta de quien envía."], "k": ["Banco", "SWIFT", "Número de cuenta", "Titular", "Concepto"], "ref": "tu nombre", "after": "Respóndeme a mi correo cuando lo hayas enviado.", "mailed": "Tienes los mismos datos de pago en el correo que te acabo de enviar; revisa spam si no lo ves.", "notmailed": "Además, te responderé por correo en un día hábil.", "inmail": "Los datos de la cuenta para la transferencia están en el correo que te acabo de enviar; revisa spam si no lo ves.", "nomailpay": "Te enviaré los datos de la cuenta por correo en un día hábil.", "paypal": "O paga {usd} con PayPal"};
+  var T = {"lang": "es", "cards": {"phone_video_30": {"k": "30 minutos", "t": "Teléfono o video", "krw": "₩55.000"}, "in_person_60": {"k": "60 minutos", "t": "Presencial", "krw": "₩150.000"}}, "usd": {"phone_video_30": 40, "in_person_60": 110}, "steps": {"default": [["Elige la hora y envía", "Elige fecha y hora en el calendario (hora de Seúl; también ves tu hora)."], ["Datos de pago", "Aparecen en cuanto envías, y también por correo."], ["Confirmada al pagar", "La reserva se confirma cuando llega el pago. Si no llega en 24 horas (o 1 hora antes de la consulta, si es antes), la reserva se cancela automáticamente."]]}, "done": "Solicitud enviada.", "payTitle": "Cómo pagar", "fee": "Honorarios: {krw} ({usd}), IVA incluido. Si me encargas el asunto, este importe se descuenta de los honorarios iniciales.", "krw": {"phone_video_30": "55.000 KRW", "in_person_60": "150.000 KRW"}, "when": {"form": "La reserva se confirma cuando llega el pago, sin más mensajes. Si el pago no llega en 24 horas (o 1 hora antes de la consulta, si es antes), la reserva se cancela automáticamente."}, "m": ["Desde fuera de Corea (recomendado): Wise (wise.com), enviando KRW a una cuenta bancaria coreana. La comisión es baja y suele llegar el mismo día.", "Desde una cuenta en Corea: transferencia bancaria normal.", "Transferencia internacional (SWIFT), si nada de lo anterior te sirve. Los gastos de bancos intermediarios corren por cuenta de quien envía."], "k": ["Banco", "SWIFT", "Número de cuenta", "Titular", "Concepto"], "ref": "tu nombre", "after": "Respóndeme a mi correo cuando lo hayas enviado.", "mailed": "Tienes los mismos datos de pago en el correo que te acabo de enviar; revisa spam si no lo ves.", "notmailed": "Además, te responderé por correo en un día hábil.", "inmail": "Los datos de la cuenta para la transferencia están en el correo que te acabo de enviar; revisa spam si no lo ves.", "nomailpay": "Te enviaré los datos de la cuenta por correo en un día hábil.", "paypal": "O paga {usd} con PayPal"};
   var KEY = '22c217af-88e9-48dc-ae74-06da43e6c315';
   var API = 'https://www.preverdict.net/api/jq-book', LANG = T.lang;
   var M = { fill: 'Completa todos los campos obligatorios.', agree: 'Marca las dos casillas antes de enviar.', send: 'No se pudo enviar ahora. Inténtalo de nuevo o escribe a wwhong@snkpartners.com.', ok: 'Gracias: tu solicitud se ha enviado. Los datos de pago van camino de tu correo (revisa spam si no lo ves) y te responderé en un día hábil para confirmar la hora.', ok2: 'Gracias: tu solicitud se ha enviado. Te responderé por correo en un día hábil con la hora confirmada y los datos de pago.', sending: 'Enviando…' };
@@ -277,6 +278,8 @@
   if (SRC.area && AREA_IDX[SRC.area] && !mt.value) mt.selectedIndex = AREA_IDX[SRC.area];
 
   function cur() { return (document.querySelector('input[name="consult"]:checked') || {}).value || 'phone_video_30'; }
+  function stepOf(t) { return t === 'in_person_60' ? 60 : 30; }
+  var SP = window.JQSlot ? window.JQSlot(document.getElementById('bk-slot'), { lang: LANG, step: stepOf(cur()), onChange: function (v) { document.getElementById('bk-times').value = v; } }) : null;
   function useCal(type) { return !!C.googleSchedule && type === 'phone_video_30'; }
 
   function payHTML(type) {
@@ -289,6 +292,7 @@
   function update() {
     var type = cur(), c = T.cards[type], st = T.steps[type] || T.steps['default'];
     var calOn = useCal(type);
+    if (SP) SP.setStep(stepOf(type));
     sched.hidden = !calOn || !opened; req.hidden = calOn || !opened;
     document.getElementById('bk-pick').hidden = opened;
     if (calOn && !cal.src) { cal.src = C.googleSchedule + (C.googleSchedule.indexOf('?') < 0 ? '?' : '&') + 'gv=true'; document.getElementById('bk-cal-open').href = C.googleSchedule; }
@@ -384,7 +388,7 @@
     function finish(mailed, pay) {
       track('generate_lead', { method: 'booking', consult_type: type });
       track('book_submit', { plan: type, area: area });
-      form.reset();
+      form.reset(); if (SP) SP.clear();
       window.__jqBookDone(type, mailed, pay);
       done.focus({ preventScroll: true }); req.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
