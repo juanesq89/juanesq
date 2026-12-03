@@ -302,7 +302,7 @@
   }
 
   /* 카드를 누르면 바로 아래 블록(신청서 또는 캘린더)을 연다. ?plan=in_person 등으로 오면 처음부터 연다. */
-  var q = new URLSearchParams(location.search).get('plan'), opened = false;
+  var q = new URLSearchParams(location.search).get('plan'), opened = true; // 12/03: 카드를 누르기 전에도 신청서를 펼쳐 둔다(국내 사이트와 같게)
   var alias = { phone: 'phone_video_30', video: 'phone_video_30', inperson: 'in_person_60', in_person: 'in_person_60' };
   q = alias[q] || q;
   if (PLANS.indexOf(q) >= 0) { document.querySelector('input[name="consult"][value="' + q + '"]').checked = true; opened = true; }
