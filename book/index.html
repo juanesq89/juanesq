@@ -327,7 +327,7 @@
     var f = e.target; if (!f.classList || !f.classList.contains('bk-bt')) return;
     e.preventDefault(); var m = f.nextElementSibling, b = f.querySelector('button');
     var nm = f.querySelector('[name=name]').value.trim(), em = f.querySelector('[name=email]').value.trim();
-    if (!nm || !/^\S+@\S+\.\S+$/.test(em)) { f.querySelector(nm ? '[name=email]' : '[name=name]').focus(); return; }
+    if (!nm || !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(em)) { f.querySelector(nm ? '[name=email]' : '[name=name]').focus(); return; }
     b.disabled = true;
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ source: 'calendar', plan: 'phone_video_30', lang: LANG, name: nm, email: em, source_path: SRC.path || '', area: SRC.area || '' }) })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
@@ -367,7 +367,7 @@
     var type = cur();
     var LBL = {"bk-name": "Name", "bk-email": "E-mail (a valid address)", "bk-matter": "Type of matter", "bk-times": "Date and time (pick one in the calendar)", "bk-sum": "What happened (a few sentences)"};
     document.querySelectorAll('.jf-miss').forEach(function (x) { x.classList.remove('jf-miss'); });
-    var miss = ['bk-name', 'bk-email', 'bk-matter', 'bk-times', 'bk-sum'].filter(function (id) { var v = (document.getElementById(id).value || '').trim(); return id === 'bk-email' ? !/^\S+@\S+\.\S+$/.test(v) : !v; });
+    var miss = ['bk-name', 'bk-email', 'bk-matter', 'bk-times', 'bk-sum'].filter(function (id) { var v = (document.getElementById(id).value || '').trim(); return id === 'bk-email' ? !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(v) : !v; });
     if (miss.length) {
       miss.forEach(function (id) { var el = id === 'bk-times' ? document.getElementById('bk-slot') : document.getElementById(id); if (el) el.classList.add('jf-miss'); });
       var f0 = miss[0] === 'bk-times' ? document.getElementById('bk-slot') : document.getElementById(miss[0]); if (f0) f0.scrollIntoView({ behavior: 'smooth', block: 'center' });
