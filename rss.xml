@@ -5,9 +5,25 @@
     <link>https://juanesq.com/</link>
     <description>Plain-English guides to Korean law for foreign residents — immigration and visas, criminal defense, employment, real estate, family law, and tax.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 22:11:10 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 22:08:42 GMT</lastBuildDate>
     <generator>juanesq</generator>
     <atom:link href="https://juanesq.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Buying a Franchise in Korea: 14-Day Wait, Refunds, Termination</title>
+      <link>https://juanesq.com/guide/franchise-agreement-korea-foreigners.html</link>
+      <guid isPermaLink="true">https://juanesq.com/guide/franchise-agreement-korea-foreigners.html</guid>
+      <category>Corporate &amp; Business</category>
+      <description>Buying a Korean franchise: the registered disclosure document, the 14-day wait, getting the fee back within 4 months, renewal up to 10 years, termination rules.</description>
+      <pubDate>Mon, 07 Dec 2026 22:08:42 GMT</pubDate>
+    </item>
+    <item>
+      <title>Kept a Phone or Wallet You Found in Korea? (점유이탈물횡령)</title>
+      <link>https://juanesq.com/guide/keeping-lost-property-korea-foreigners.html</link>
+      <guid isPermaLink="true">https://juanesq.com/guide/keeping-lost-property-korea-foreigners.html</guid>
+      <category>Criminal Defense</category>
+      <description>In Korea, keeping a phone, wallet or card you found can be charged as embezzlement of lost property: up to 1 year or ₩3 million. What police check, what to do.</description>
+      <pubDate>Mon, 07 Dec 2026 22:08:42 GMT</pubDate>
+    </item>
     <item>
       <title>Firing an Employee in Korea: Notice, Written Reasons, Final Pay</title>
       <link>https://juanesq.com/guide/dismissing-an-employee-korea-foreigners.html</link>
@@ -471,22 +487,6 @@
       <category>Criminal Defense</category>
       <description>Filing a knowingly false report to get someone punished is 무고 in Korea: up to 10 years or 15M won (Criminal Act Art. 156). What to do if you're falsely accused.</description>
       <pubDate>Tue, 10 Nov 2026 22:08:25 GMT</pubDate>
-    </item>
-    <item>
-      <title>Embezzlement in Korea (횡령): Penalties and How to Respond</title>
-      <link>https://juanesq.com/guide/embezzlement-charges-korea-foreigners.html</link>
-      <guid isPermaLink="true">https://juanesq.com/guide/embezzlement-charges-korea-foreigners.html</guid>
-      <category>Criminal Defense</category>
-      <description>Accused of embezzlement (횡령) in Korea? Up to 5 years, or 10 if it happened at work (Criminal Act Arts. 355-356). What counts and how to respond.</description>
-      <pubDate>Mon, 09 Nov 2026 22:08:50 GMT</pubDate>
-    </item>
-    <item>
-      <title>Collect a Debt in Korea Without a Hearing: Payment Order (지급명령)</title>
-      <link>https://juanesq.com/guide/payment-order-korea-foreigners.html</link>
-      <guid isPermaLink="true">https://juanesq.com/guide/payment-order-korea-foreigners.html</guid>
-      <category>Civil Claims &amp; Debt Recovery</category>
-      <description>Owed money in Korea? A payment order (지급명령) has no hearing: if the debtor does not object within 2 weeks of service, it works like a final judgment.</description>
-      <pubDate>Mon, 09 Nov 2026 13:58:54 GMT</pubDate>
     </item>
   </channel>
 </rss>
