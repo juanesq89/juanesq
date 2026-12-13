@@ -5,9 +5,33 @@
     <link>https://juanesq.com/</link>
     <description>Plain-English guides to Korean law for foreign residents — immigration and visas, criminal defense, employment, real estate, family law, and tax.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 22:09:13 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 22:11:05 GMT</lastBuildDate>
     <generator>juanesq</generator>
     <atom:link href="https://juanesq.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Crime Victim Compensation in Korea (범죄피해 구조금): Foreigners</title>
+      <link>https://juanesq.com/guide/crime-victim-compensation-korea-foreigners.html</link>
+      <guid isPermaLink="true">https://juanesq.com/guide/crime-victim-compensation-korea-foreigners.html</guid>
+      <category>Criminal Defense</category>
+      <description>Seriously hurt by a crime in Korea and the attacker cannot pay? The state pays victim compensation. Which foreigners qualify, how to apply, the 3-year limit.</description>
+      <pubDate>Sun, 13 Dec 2026 22:11:05 GMT</pubDate>
+    </item>
+    <item>
+      <title>Probation and Community Service in Korea: The Rules</title>
+      <link>https://juanesq.com/guide/probation-community-service-korea-foreigners.html</link>
+      <guid isPermaLink="true">https://juanesq.com/guide/probation-community-service-korea-foreigners.html</guid>
+      <category>Criminal Defense</category>
+      <description>Suspended sentence with probation (보호관찰) or community service in Korea? Report within 10 days, give notice before month-long trips, and what a breach costs.</description>
+      <pubDate>Sun, 13 Dec 2026 22:11:05 GMT</pubDate>
+    </item>
+    <item>
+      <title>Hit by an Uninsured or Hit-and-Run Driver in Korea: Compensation</title>
+      <link>https://juanesq.com/guide/uninsured-hit-and-run-victim-korea-foreigners.html</link>
+      <guid isPermaLink="true">https://juanesq.com/guide/uninsured-hit-and-run-victim-korea-foreigners.html</guid>
+      <category>Traffic &amp; Accidents</category>
+      <description>Hurt by a driver who fled or had no insurance in Korea? A government program pays up to compulsory insurance limits. Who can claim and the 3-year limit.</description>
+      <pubDate>Sun, 13 Dec 2026 22:11:05 GMT</pubDate>
+    </item>
     <item>
       <title>Acquitted After Detention in Korea: Compensation (형사보상)</title>
       <link>https://juanesq.com/guide/criminal-compensation-korea-foreigners.html</link>
@@ -463,30 +487,6 @@
       <category>Family Law</category>
       <description>In a Korean divorce the family court divides what both spouses built (재산분할); the claim ends 2 years after divorce. Alimony (위자료) is a separate claim.</description>
       <pubDate>Thu, 19 Nov 2026 22:13:24 GMT</pubDate>
-    </item>
-    <item>
-      <title>Minor Offense Tickets in Korea (경범죄): Pay in 10 Days or Court</title>
-      <link>https://juanesq.com/guide/minor-offenses-fine-korea-foreigners.html</link>
-      <guid isPermaLink="true">https://juanesq.com/guide/minor-offenses-fine-korea-foreigners.html</guid>
-      <category>Criminal Defense</category>
-      <description>Littering, public urination, a drunken scene, cutting the line, an unpaid taxi: Korea's Minor Offenses Act. Pay the ticket in 10 days or face a summary trial.</description>
-      <pubDate>Thu, 19 Nov 2026 22:13:24 GMT</pubDate>
-    </item>
-    <item>
-      <title>Self-Defense in Korea (정당방위): When Hitting Back Is Legal</title>
-      <link>https://juanesq.com/guide/self-defense-korea-foreigners.html</link>
-      <guid isPermaLink="true">https://juanesq.com/guide/self-defense-korea-foreigners.html</guid>
-      <category>Criminal Defense</category>
-      <description>Korea excuses defence against a present, unjust attack only if your response was reasonable (Criminal Act Art. 21). Why both sides are often charged.</description>
-      <pubDate>Thu, 19 Nov 2026 22:13:24 GMT</pubDate>
-    </item>
-    <item>
-      <title>Juvenile Cases in Korea (소년보호사건): If Your Child Is Accused</title>
-      <link>https://juanesq.com/guide/juvenile-cases-korea-foreigners.html</link>
-      <guid isPermaLink="true">https://juanesq.com/guide/juvenile-cases-korea-foreigners.html</guid>
-      <category>Criminal Defense</category>
-      <description>Under 19 in Korea, a case can go to the juvenile division instead of a criminal trial. Children aged 10 to 13 are never prosecuted. What parents should know.</description>
-      <pubDate>Wed, 18 Nov 2026 22:15:34 GMT</pubDate>
     </item>
   </channel>
 </rss>
