@@ -5,16 +5,32 @@
     <link>https://juanesq.com/</link>
     <description>Plain-English guides to Korean law for foreign residents — immigration and visas, criminal defense, employment, real estate, family law, and tax.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 20 Dec 2026 07:37:12 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 22:09:36 GMT</lastBuildDate>
     <generator>juanesq</generator>
     <atom:link href="https://juanesq.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Selling Property in Korea as a Foreigner or From Abroad</title>
+      <link>https://juanesq.com/guide/selling-property-korea-foreigners.html</link>
+      <guid isPermaLink="true">https://juanesq.com/guide/selling-property-korea-foreigners.html</guid>
+      <category>Real Estate &amp; Leasing</category>
+      <description>Selling a Korean apartment or inherited land from overseas? The tax office confirmation, signing without a Korean seal, capital gains tax and filing dates.</description>
+      <pubDate>Mon, 21 Dec 2026 22:09:36 GMT</pubDate>
+    </item>
+    <item>
+      <title>Service of Process in Korea: Hague Service and Taking Evidence</title>
+      <link>https://juanesq.com/guide/serving-documents-korea-foreigners.html</link>
+      <guid isPermaLink="true">https://juanesq.com/guide/serving-documents-korea-foreigners.html</guid>
+      <category>Civil Claims &amp; Debt Recovery</category>
+      <description>Suing at home, but the defendant or witness is in Korea? Mail and private servers are refused under the Hague Service Convention. What works, and how long.</description>
+      <pubDate>Mon, 21 Dec 2026 22:09:36 GMT</pubDate>
+    </item>
     <item>
       <title>Jury Trial in Korea (국민참여재판) for Foreign Defendants</title>
       <link>https://juanesq.com/guide/jury-trial-korea-foreigners.html</link>
       <guid isPermaLink="true">https://juanesq.com/guide/jury-trial-korea-foreigners.html</guid>
       <category>Criminal Defense</category>
       <description>Charged with a serious crime in Korea? Foreigners can ask for a jury trial (국민참여재판), and the form is due 7 days after the indictment. Who qualifies and how it works.</description>
-      <pubDate>Sun, 20 Dec 2026 07:37:12 GMT</pubDate>
+      <pubDate>Sun, 20 Dec 2026 07:37:33 GMT</pubDate>
     </item>
     <item>
       <title>Closing a Company in Korea: Dissolution and Liquidation Steps</title>
@@ -471,22 +487,6 @@
       <category>Corporate &amp; Business</category>
       <description>An informal Korean business partnership (동업) is a Civil Act 조합. How a partner leaves, how the share is paid out, checking the books, and dissolution.</description>
       <pubDate>Sun, 29 Nov 2026 22:13:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Road Rage in Korea (보복운전): Charges, License Loss, What to Do</title>
-      <link>https://juanesq.com/guide/road-rage-charges-korea-foreigners.html</link>
-      <guid isPermaLink="true">https://juanesq.com/guide/road-rage-charges-korea-foreigners.html</guid>
-      <category>Criminal Defense</category>
-      <description>Cutting in and braking on purpose in Korea can be charged as a special threat with a car: up to 7 years. Reckless driving, license loss and first steps.</description>
-      <pubDate>Sun, 29 Nov 2026 22:13:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Changing Custody or Child Support After Divorce in Korea</title>
-      <link>https://juanesq.com/guide/changing-custody-after-divorce-korea-foreigners.html</link>
-      <guid isPermaLink="true">https://juanesq.com/guide/changing-custody-after-divorce-korea-foreigners.html</guid>
-      <category>Family Law</category>
-      <description>Custody, child support and visitation set at a Korean divorce can be changed later. When the Family Court will reopen them, who can ask, and how it works.</description>
-      <pubDate>Sat, 28 Nov 2026 22:12:53 GMT</pubDate>
     </item>
   </channel>
 </rss>
