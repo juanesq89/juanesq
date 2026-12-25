@@ -1,0 +1,100 @@
+/* juanesq.com guide hub — finder layer (2026-12-25). Loaded by guide/index.html, guide/es/, guide/pt/.
+   Everything here is scoped to html.hubx, which js/hub.js sets. Without the script the hub stays the full index it was.
+   One topic on screen at a time instead of every guide on one page: topics on the left, the chosen topic's guides
+   on the right, a search field in the hero. Each topic has its own address (#en-criminal-defense), so Back works. */
+.hubx .guide-hero{padding-top:128px;padding-bottom:44px}
+.hubx .guide-title{font-size:clamp(40px,5.2vw,76px)}
+.hubx .guide-sub{margin-top:22px;font-size:16.5px}
+.hubx .hub-jump{display:none}
+.hubx .hub-counts dd{font-size:clamp(40px,4.4vw,64px)}
+.hub-find{display:none}
+.hubx .hub-find{display:flex;align-items:center;gap:14px;margin-top:34px;max-width:36em;height:60px;padding:0 20px;border:1px solid rgba(242,238,230,.34);background:rgba(242,238,230,.04);transition:border-color .2s,background .2s}
+.hubx .hub-find:focus-within{border-color:var(--ivory);background:rgba(242,238,230,.08)}
+.hub-find svg{flex:none;width:20px;height:20px;stroke:var(--ivory-2);fill:none;stroke-width:1.6}
+.hub-find input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;font:500 17px/1 var(--sans);color:var(--ivory)}
+.hub-find input::placeholder{color:var(--ivory-3)}
+.hub-find input::-webkit-search-cancel-button{display:none}
+.hub-find button{flex:none;display:none;height:36px;padding:0 12px;background:none;border:1px solid rgba(242,238,230,.3);font:600 13px/1 var(--sans);letter-spacing:.06em;color:var(--ivory-2);cursor:pointer}
+.hub-find.has-q button{display:block}
+.hub-find button:hover{color:var(--ivory);border-color:var(--ivory)}
+
+.hubx .hub-lang{display:none;grid-template-columns:minmax(0,3fr) minmax(0,9fr);align-items:start;padding-top:56px;min-height:62vh}
+.hubx .hub-lang.on{display:grid}
+.hubx .hub-lang-head{display:none}
+.hubx .hub-group-title,.hubx .hub-lang .guide-grid{display:none}
+.hubx .hub-group-title.on{display:flex;align-items:baseline;gap:16px;grid-column:2;position:static;padding:0 0 18px;border-bottom:1.5px solid var(--navy);font-size:clamp(32px,3.6vw,48px);line-height:1;letter-spacing:-.03em}
+.hubx .hub-group-title.on span{display:inline;margin:0;font-size:19px}
+.hubx .hub-lang .guide-grid.on{display:grid;grid-column:2;grid-template-columns:1fr 1fr;column-gap:56px;padding:0 0 28px;border-bottom:0;animation:hub-in .42s var(--expo) both}
+@keyframes hub-in{from{opacity:0;transform:translateY(12px)}}
+.hubx .hub-lang .guide-card{grid-template-columns:36px minmax(0,1fr) 22px;column-gap:12px;padding:20px 0 22px;border-bottom:1px solid var(--rule-p)}
+.hubx .hub-lang .guide-card:last-child{border-bottom:1px solid var(--rule-p)}
+.hubx .guide-card[hidden]{display:none}
+.hubx .hub-lang .card-title{font-size:20px;line-height:1.22}
+.hubx .hub-lang .card-desc{font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hubx .guide-card::after{font-size:18px}
+
+/* topics column */
+.hub-toc{grid-column:1;grid-row:1/span 60;position:sticky;top:92px;padding-right:8px}
+.hub-toc-h{font-size:13px;font-weight:600;font-stretch:88%;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2);padding-bottom:14px;border-bottom:1.5px solid var(--navy)}
+.hub-toc ol{list-style:none}
+.hub-toc a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:46px;padding:11px 0 10px;border-bottom:1px solid var(--rule-p);font-family:var(--serif);font-size:19px;line-height:1.2;letter-spacing:-.01em;color:var(--navy);text-decoration:none;transition:color .2s,padding .3s var(--expo)}
+.hub-toc a i{font-style:italic;font-size:14px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.hub-toc a:hover{color:var(--seal-deep);padding-left:6px}
+.hub-toc a[aria-current]{color:var(--seal-deep);padding-left:14px;position:relative}
+.hub-toc a[aria-current]::before{content:'';position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-4px;border-radius:50%;background:var(--seal-deep)}
+.hub-toc a[aria-current] i{color:var(--seal-deep)}
+
+/* line above a list: back link (phone) or search summary */
+.hub-bar{display:none;grid-column:2;align-items:center;justify-content:space-between;gap:16px;padding:0 0 22px;font-size:14px;font-weight:600;color:var(--text-2)}
+.hub-bar a{display:inline-flex;align-items:center;min-height:44px;color:var(--navy);text-decoration:none;font-weight:600}
+.hub-bar a:hover{color:var(--seal-deep)}
+[data-hubview=search] .hub-bar{display:flex}
+[data-hubview=search] .hub-group-title.on{font-size:24px;padding:26px 0 12px;border-bottom:1px solid var(--navy)}
+[data-hubview=search] .hub-group-title.on span{font-size:15px}
+[data-hubview=search] .hub-toc a[aria-current]{color:var(--navy);padding-left:0}
+[data-hubview=search] .hub-toc a[aria-current]::before{display:none}
+[data-hubview=search] .hub-toc a.none{opacity:.38}
+
+/* closing line of every list: the way to a consultation */
+.hub-ask{display:none;grid-column:2;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 28px;margin-top:20px;padding:26px 30px;background:var(--navy);color:var(--ivory)}
+.hubx .hub-lang.on .hub-ask{display:flex}
+.hub-ask p{font-family:var(--serif);font-size:23px;line-height:1.2;letter-spacing:-.015em}
+.hub-ask p small{display:block;margin-top:6px;font-family:var(--sans);font-size:14.5px;letter-spacing:0;color:var(--ivory-2)}
+.hub-ask a{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;background:var(--seal-deep);color:var(--ivory);font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .2s}
+.hub-ask a:hover{background:#cf4526}
+.hub-none{display:none;grid-column:2;padding:34px 0 10px;font-family:var(--serif);font-size:26px;color:var(--navy)}
+.hubx .hub-lang.empty .hub-none{display:block}
+.hubx footer{margin-top:88px}
+
+@media(max-width:1100px){.hubx .hub-lang .guide-grid.on{grid-template-columns:1fr}}
+@media(max-width:900px){
+  .hubx .hub-lang{grid-template-columns:minmax(0,1fr);padding-top:32px;min-height:0}
+  .hub-toc{grid-column:1;grid-row:auto;position:static;padding:0}
+  .hub-toc a{min-height:58px;padding:16px 0 15px;font-size:22px}
+  .hub-toc a i{font-size:15px}
+  .hubx .hub-group-title.on,.hubx .hub-lang .guide-grid.on,.hub-bar,.hub-ask,.hub-none{grid-column:1}
+  /* phone: the topics are one page, a topic's list is the next */
+  [data-hubview=toc] .hub-group-title.on,[data-hubview=toc] .hub-lang .guide-grid.on{display:none}
+  [data-hubview=cat] .hub-toc,[data-hubview=search] .hub-toc{display:none}
+  [data-hubview=toc] .hub-toc a[aria-current]{color:var(--navy);padding-left:0}
+  [data-hubview=toc] .hub-toc a[aria-current]::before{display:none}
+  [data-hubview=toc] .hub-toc a[aria-current] i{color:var(--text-2)}
+  [data-hubview=toc] .hub-ask{margin-top:28px}
+  [data-hubview=cat] .hub-lang .card-desc{display:none}
+  [data-hubview=cat] .hub-lang .guide-card{padding:16px 0 17px}
+  [data-hubview=cat] .hub-bar{display:flex;padding-bottom:10px}
+  .hubx .hub-group-title.on{justify-content:space-between;font-size:34px}
+  .hub-ask{padding:24px 20px}
+  .hub-ask a{width:100%;justify-content:center}
+}
+@media(max-width:760px){
+  .hubx .guide-hero{padding-top:96px;padding-bottom:32px}
+  .hubx .guide-title{font-size:clamp(34px,9.6vw,42px)}
+  .hubx .guide-sub{display:none}
+  .hubx .hub-find{margin-top:24px;height:56px;padding:0 16px}
+  .hubx .hub-counts{margin-top:26px}
+  .hubx .hub-counts dd{font-size:34px}
+  .hubx .hub-lang .card-title{font-size:19.5px}
+  .hubx footer{margin-top:56px}
+}
+@media (prefers-reduced-motion:reduce){.hubx .hub-lang .guide-grid.on{animation:none}}

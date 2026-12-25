@@ -104,6 +104,7 @@ function canonicalise(lang, raw) {
 let body = ''
 const report = []
 let bad = false
+const hubGroups = {} // 언어별 허브(/guide/es/, /guide/pt/)의 js/hub.js가 읽는 분류표 → guide/groups.json
 const groupCounts = {} // "en-criminal-defense" → 27 (홈 분야 목록 숫자용)
 
 for (const L of LANGS) {
@@ -139,6 +140,7 @@ for (const L of LANGS) {
     .map(([canon]) => [canon, items.filter((i) => i.canon === canon)])
     .filter(([, list]) => list.length)
 
+  hubGroups[L.code] = groups.map(([canon, list]) => ({ id: `${L.code}-${slugId(canon)}`, name: canon, slugs: list.map((i) => i.slug) }))
   body += `\n<section class="hub-lang" id="lang-${L.code}">\n`
   body += `  <div class="hub-lang-head">\n`
   body += `    <h2 class="hub-lang-title" lang="${L.code}">${L.label}</h2>\n`
@@ -186,6 +188,8 @@ if (hub.includes(START)) {
 }
 
 writeFileSync(HUB, hub)
+// 언어별 허브는 카드가 한 줄로 나열돼 있다. js/hub.js가 이 표를 읽어 같은 분류로 묶어 보여 준다.
+writeFileSync(join(ROOT, 'guide/groups.json'), JSON.stringify(hubGroups))
 console.log('✅ guide/index.html 재생성')
 for (const r of report) console.log('   ' + r)
 
